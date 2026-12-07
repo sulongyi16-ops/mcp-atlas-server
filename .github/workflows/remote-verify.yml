@@ -1,0 +1,45 @@
+name: Verify public MCP
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/remote-verify.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install independent client
+        run: python -m pip install 'mcp==2.3.0'
+      - name: Check Render health and run both official SDK client modes
+        env:
+          ATLAS_BASE: https://mcp-atlas-server.onrender.com
+        run: |
+          mkdir -p evidence
+          curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors --max-time 120 --output evidence/health.json --write-out 'HTTPS status %{http_code}; TLS verify %{ssl_verify_result}; total seconds %{time_total}\n' "$ATLAS_BASE/healthz"
+          python -m json.tool evidence/health.json
+          python scripts/smoke_test_http.py "$ATLAS_BASE/mcp" --mode legacy --out evidence/https-legacy.json
+          python scripts/smoke_test_http.py "$ATLAS_BASE/mcp" --mode auto --out evidence/https-modern.json
+          python - <<'PY'
+          import json
+          for fname in ('https-legacy.json', 'https-modern.json'):
+              x = json.load(open('evidence/' + fname))
+              for call in x['calls']:
+                  p = call.get('result') or {}
+                  sample = {k: p[k] for k in ('ok','total_matches','returned_count','next_offset','insufficient_results') if k in p}
+                  print(json.dumps({'protocol':x['protocol'], 'tool':call['tool'], 'arguments':call['arguments'], 'is_error':call['is_error'], 'elapsed_ms':call['elapsed_ms'], 'summary':sample}, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-mcp-evidence
+          path: evidence/
+          if-no-files-found: ignore
