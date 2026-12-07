@@ -1,0 +1,39 @@
+name: Build Atlas prerelease
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build and validate the prerelease
+        run: |
+          python -m pip install build twine .
+          python -m build
+          python -m twine check dist/*
+          python scripts/unpack_public_database.py --out dist/mcp_atlas_public.sqlite
+          mcp-atlas --transport streamable-http --db dist/mcp_atlas_public.sqlite &
+          for step in $(seq 1 50); do
+            if curl -fsS http://127.0.0.1:8000/healthz; then break; fi
+            sleep 0.2
+          done
+          python scripts/smoke_test_http.py http://127.0.0.1:8000/mcp --mode auto
+          python scripts/smoke_test_http.py http://127.0.0.1:8000/mcp --mode legacy
+          xz -T1 -9 dist/mcp_atlas_public.sqlite
+      - name: Create the GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(python -c 'from importlib.metadata import version; print(version("com5507-mcp-atlas-server"))')"
+          gh release create "$tag" dist/*.whl dist/*.tar.gz dist/*.sqlite.xz --target "$GITHUB_SHA" --prerelease --title "MCP Atlas Server $tag" --notes-file CHANGELOG.md
