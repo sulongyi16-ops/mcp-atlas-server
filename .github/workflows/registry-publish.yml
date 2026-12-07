@@ -1,0 +1,52 @@
+name: Publish Atlas to the Official MCP Registry
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/registry-publish.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify live MCP and official server.json schema
+        run: |
+          python -m pip install 'mcp==2.3.0'
+          python scripts/prepare_registry_manifest.py https://mcp-atlas-server.onrender.com/mcp --out /tmp/registry-confirmed.json
+          diff -u server.json /tmp/registry-confirmed.json
+      - name: Install pinned official publisher and publish via GitHub OIDC
+        run: |
+          curl --fail --silent --show-error --location --retry 2 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz --output /tmp/atlas-mcp-publisher.tar.gz
+          echo 'd338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c  /tmp/atlas-mcp-publisher.tar.gz' | sha256sum --check
+          mkdir -p /tmp/atlas-mcp-publisher
+          tar -xzf /tmp/atlas-mcp-publisher.tar.gz -C /tmp/atlas-mcp-publisher
+          /tmp/atlas-mcp-publisher/mcp-publisher login github-oidc
+          /tmp/atlas-mcp-publisher/mcp-publisher publish
+      - name: Verify the published record without publisher credentials
+        run: |
+          mkdir -p evidence
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 'https://registry.modelcontextprotocol.io/v0.1/servers/io.github.sulongyi16-ops%2Fmcp-atlas-server/versions/0.1.0a1' -o evidence/official-registry-record.json
+          python - <<'PY'
+          import json
+          with open('evidence/official-registry-record.json') as f: record = json.load(f)
+          with open('server.json') as f: manifest = json.load(f)
+          actual = record.get('server', record)
+          for key in ('name','version','remotes'):
+              assert actual[key] == manifest[key], (key, actual.get(key))
+          print(json.dumps(record, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-registry-evidence
+          path: evidence/
+          if-no-files-found: ignore
