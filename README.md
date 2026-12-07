@@ -33,7 +33,21 @@ mcp-atlas --db data/mcp_atlas_public.sqlite
 
 On Windows activate using `.venv\Scripts\Activate.ps1`. Stdio clients launch the command themselves. Configure the absolute executable and database paths for clients running in a different directory. You can also install a release wheel and supply the unpacked database with `--db` or `MCP_ATLAS_DB`.
 
-## Streamable HTTP
+## Public Streamable HTTP endpoint
+
+- MCP endpoint: `https://mcp-atlas-server.onrender.com/mcp`
+- Health check: [`/healthz`](https://mcp-atlas-server.onrender.com/healthz)
+- [Independent HTTPS protocol verification](https://github.com/sulongyi16-ops/mcp-atlas-server/actions/runs/47818647543)
+
+Set the MCP server URL to the endpoint above and select Streamable HTTP in your client. No Atlas API key is needed. In Codex CLI:
+
+```sh
+codex mcp add mcp-atlas --url https://mcp-atlas-server.onrender.com/mcp
+```
+
+Try asking the client to use Atlas to compare Tavily and Exa, including the original source links. The independent SDK client verified the four tools in both tested protocol modes. Render's Free service can take longer to respond after inactivity.
+
+## Local Streamable HTTP
 
 ```sh
 mcp-atlas --transport streamable-http --host 127.0.0.1 --port 8000 --db data/mcp_atlas_public.sqlite
