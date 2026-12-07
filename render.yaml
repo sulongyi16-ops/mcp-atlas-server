@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: mcp-atlas-server
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz

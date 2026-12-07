@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!README.md
+!LICENSE
+!src/
+!src/**
+!data/
+!data/atlas-public.*
+!scripts/
+!scripts/unpack_public_database.py
+**/__pycache__
+**/*.egg-info

@@ -1,0 +1,11 @@
+{
+  "exact_name": 80,
+  "exact_alias": 55,
+  "name_prefix": 28,
+  "name_match": 7,
+  "content_match": 4,
+  "concept_match_cap": 15,
+  "category_match": 5,
+  "official_field": 1,
+  "max_input_terms": 12
+}

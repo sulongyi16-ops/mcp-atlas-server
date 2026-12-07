@@ -1,0 +1,72 @@
+{
+  "web search": {
+    "triggers": ["web search", "search the web", "search online", "internet search", "网页搜索", "网络搜索", "搜索网页", "搜索网络", "联网搜索"],
+    "terms": ["web search", "internet search", "semantic search", "网页搜索", "搜索网页", "语义搜索网页", "网络搜索"],
+    "categories": ["搜索与研究"]
+  },
+  "news search": {
+    "triggers": ["news", "news search", "新闻", "新闻搜索", "新闻报道"],
+    "terms": ["news search", "news articles", "search news", "news retrieval", "新闻搜索", "搜索新闻", "新闻报道"],
+    "categories": ["搜索与研究"]
+  },
+  "web extraction": {
+    "triggers": ["extract web", "web content extraction", "web scraping", "fetch a web page", "extract page", "网页提取", "网页内容提取", "网页正文", "抓取网页"],
+    "terms": ["web content extraction", "extract web", "extract page", "web scraping", "scrape websites", "网页内容提取", "网页正文提取", "抓取网页", "网站抓取"],
+    "categories": ["网页自动化与采集", "搜索与研究"]
+  },
+  "local files": {
+    "triggers": ["filesystem", "file system", "file management", "local files", "read files", "读取文件", "文件管理", "本地文件", "文件系统"],
+    "terms": ["filesystem", "file system", "local files", "file management", "read files", "本地文件", "文件管理", "文件系统"],
+    "categories": ["文件与存储"]
+  },
+  "documents": {
+    "triggers": ["read documents", "process documents", "parse documents", "处理文档", "读取文档", "文档处理"],
+    "terms": ["document processing", "read documents", "parse documents", "pdf extraction", "处理文档", "文档解析", "文档处理"],
+    "categories": ["文件与存储", "办公与效率"]
+  },
+  "github": {
+    "triggers": ["github", "github repositories", "search repositories", "repository search", "搜索仓库", "代码仓库", "搜索代码"],
+    "terms": ["github", "repository search", "search repositories", "search code", "搜索仓库", "搜索代码", "代码仓库"],
+    "categories": ["版本控制", "开发工具"]
+  },
+  "development": {
+    "triggers": ["coding", "development", "developer tools", "软件开发", "开发工具", "代码开发"],
+    "terms": ["coding", "development", "developer", "软件开发", "开发工具", "代码开发"],
+    "categories": ["开发工具"]
+  },
+  "database": {
+    "triggers": ["database", "databases", "sql", "数据库", "数据查询"],
+    "terms": ["database", "sql", "postgresql", "mysql", "sqlite", "数据库"],
+    "categories": ["数据库"]
+  },
+  "productivity": {
+    "triggers": ["productivity", "office tools", "办公效率", "办公工具", "办公与效率"],
+    "terms": ["productivity", "office documents", "calendar", "spreadsheet", "办公效率", "办公工具", "表格"],
+    "categories": ["办公与效率"]
+  },
+  "email": {
+    "triggers": ["email", "mail management", "邮件", "电子邮件"],
+    "terms": ["email", "smtp", "gmail", "邮件"],
+    "categories": ["沟通与通知"]
+  },
+  "maps": {
+    "triggers": ["maps", "geolocation", "location data", "地图", "位置与地图"],
+    "terms": ["maps", "geolocation", "geocoding", "地图", "地理编码"],
+    "categories": ["位置与地图"]
+  },
+  "data analysis": {
+    "triggers": ["data analysis", "analyze data", "数据分析"],
+    "terms": ["data analysis", "analyze data", "data analytics", "数据分析"],
+    "categories": ["数据分析"]
+  },
+  "academic research": {
+    "triggers": ["academic research", "research papers", "literature search", "学术研究", "论文搜索", "学术搜索"],
+    "terms": ["academic research", "research papers", "academic search", "paper search", "arxiv", "学术搜索", "论文搜索", "文献检索"],
+    "categories": ["搜索与研究"]
+  },
+  "3d design": {
+    "triggers": ["blender", "3d design", "3d modeling", "三维建模", "3d建模"],
+    "terms": ["blender", "3d design", "3d modeling", "三维建模"],
+    "categories": ["媒体与设计"]
+  }
+}

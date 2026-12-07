@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sulongyi16-ops/mcp-atlas-server",
+  "title": "MCP Atlas Server",
+  "description": "Search, compare and discover MCP tools with traceable source evidence.",
+  "version": "0.1.0a1",
+  "repository": {
+    "url": "https://github.com/sulongyi16-ops/mcp-atlas-server",
+    "source": "github"
+  }
+}

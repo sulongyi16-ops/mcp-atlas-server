@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "com5507-mcp-atlas-server"
+version = "0.1.0a1"
+description = "An MCP server for discovering, comparing, and recommending MCP tools."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["mcp==2.3.0", "pydantic>=2.12,<3", "uvicorn>=0.55,<1", "starlette>=1.10,<2"]
+
+[project.optional-dependencies]
+build-data = ["openpyxl==3.1.5"]
+test = ["pytest>=8,<10", "openpyxl==3.1.5"]
+
+[project.scripts]
+mcp-atlas = "mcp_atlas.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+namespaces = false
+
+[tool.setuptools.package-data]
+mcp_atlas = ["config/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

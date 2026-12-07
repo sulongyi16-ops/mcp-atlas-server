@@ -1,0 +1,5 @@
+include README_CN.md CHANGELOG.md LICENSE
+recursive-include tests *.py
+recursive-include scripts *.py
+recursive-include docs *.md
+exclude server.json
